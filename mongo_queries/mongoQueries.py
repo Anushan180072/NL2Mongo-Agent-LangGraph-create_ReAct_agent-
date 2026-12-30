@@ -185,7 +185,7 @@ def pre_model_hook(state):
     return {"messages": [RemoveMessage(id=REMOVE_ALL_MESSAGES)] + trimmed_messages}
 
 
-API_KEYS=["REMOVED_KEY", "REMOVED_KEY", "REMOVED_KEY","REMOVED_KEY"]
+API_KEYS=[os.getenv("GOOGLE_API_KEY"), os.getenv("GOOGLE_API_KEY"), os.getenv("GOOGLE_API_KEY"),os.getenv("GOOGLE_API_KEY")]
 if not API_KEYS:
     raise ValueError("No API keys found in the 'API_KEYS' list. Please add at least one key.")
 
